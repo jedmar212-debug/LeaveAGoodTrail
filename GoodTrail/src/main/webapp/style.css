@@ -1,0 +1,245 @@
+/* =========================================================
+   style.css  (the design of our website)
+
+   HOW CSS WORKS:
+       selector {
+         property: value;
+       }
+   - selector = WHICH part of the page to style (body, h1, p...)
+   - property = WHAT to change (color, font-size...)
+   - value    = HOW to change it
+
+   Tip: change a value, save, refresh the browser, and see what happens!
+
+   COLORS WE USE:
+   #12263a = dark blue     #0b6b74 = teal (links)
+   #f2b705 = yellow        #f2f5f8 = light background
+   ========================================================= */
+
+
+/* ---------- BODY: styles the whole page ---------- */
+body {
+  font-family: Arial, sans-serif;   /* the font (letter style) */
+  background-color: #f2f5f8;        /* light gray-blue background */
+  color: #222222;                   /* text color (dark gray) */
+  line-height: 1.6;                 /* space between lines of text */
+  margin: 0;                        /* removes the default outside space */
+}
+
+
+/* ---------- HEADER: the top part ---------- */
+header {
+  background-color: #12263a;        /* dark blue */
+  color: white;                     /* white text */
+  padding: 20px;                    /* space INSIDE the box */
+  border-bottom: 5px solid #f2b705; /* yellow line under the header */
+
+  /* FLEXBOX: puts the title and the menu on the SAME line */
+  display: flex;                    /* turn on flexbox: items sit side by side */
+  flex-direction: row-reverse;      /* flips the order: title goes to the right */
+  justify-content: space-between;   /* pushes them to opposite ends */
+  align-items: center;              /* lines them up in the middle (up and down) */
+  flex-wrap: wrap;                  /* on small screens, they can drop to 2 lines */
+}
+
+h1 {
+  margin: 0;                        /* no extra space around the title */
+}
+
+/* The title is now a link, so we make it look like normal title text */
+h1 a {
+  color: white;                     /* links are blue by default, so we set white */
+  text-decoration: none;            /* removes the underline */
+}
+
+h1 a:hover {
+  color: #f2b705;                   /* turns yellow when the mouse is on it */
+}
+
+/* The title is now a link, so we style it to look like normal title text */
+h1 a {
+  color: white;                     /* links are blue by default, so we change it */
+  text-decoration: none;            /* removes the underline */
+}
+
+h1 a:hover {
+  color: #f2b705;                   /* turns yellow when the mouse is on it */
+}
+
+
+/* ---------- NAV LINKS: the menu ---------- */
+nav a {
+  color: white;
+  margin-right: 20px;               /* space on the right of each link */
+  text-decoration: none;            /* removes the underline */
+  padding-bottom: 4px;              /* space for the yellow line below */
+}
+
+nav a:hover {                       /* :hover = when the mouse is on it */
+  color: #f2b705;                   /* turns yellow */
+}
+
+/* The page you are on gets class="active" in the HTML.
+   This gives it a yellow line so visitors know where they are. */
+nav a.active {
+  border-bottom: 3px solid #f2b705;
+}
+
+
+/* ---------- MAIN: the content area ---------- */
+main {
+  max-width: 800px;                 /* content never gets wider than this */
+  margin: 0 auto;                   /* auto = center the box */
+  padding: 20px;
+}
+
+
+/* ---------- SECTION: each white box ---------- */
+section {
+  background-color: white;
+  padding: 20px;
+  margin-bottom: 20px;              /* space below each box */
+  border: 1px solid #cccccc;        /* thin gray line around the box */
+  border-left: 6px solid #0b6b74;   /* thick teal line on the left side */
+}
+
+
+/* ---------- HEADINGS ---------- */
+h2 {
+  color: #12263a;
+  margin-top: 0;                    /* removes extra space at the top of a box */
+}
+
+h3 {
+  color: #0b6b74;                   /* teal, so it looks different from h2 */
+  margin-bottom: 5px;
+}
+
+
+/* ---------- LINKS inside the content ----------
+   "main a" means: only links INSIDE <main>.
+   The menu links stay white because they are inside <nav>. */
+main a {
+  color: #0b6b74;
+  font-weight: bold;
+}
+
+main a:hover {
+  color: #12263a;                   /* turns dark blue on hover */
+}
+
+
+/* ---------- LISTS ---------- */
+li {
+  margin-bottom: 8px;
+}
+
+input[type="checkbox"] {            /* styles only the checkboxes */
+  margin-right: 8px;
+}
+
+
+/* ---------- TABLE ---------- */
+table {
+  width: 100%;                      /* full width of the box */
+  border-collapse: collapse;        /* joins borders into one line */
+}
+
+th, td {                            /* the comma styles BOTH th and td */
+  border: 1px solid #cccccc;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background-color: #12263a;
+  color: white;
+}
+
+tr:nth-child(even) td {             /* every 2nd row gets a light color */
+  background-color: #f2f5f8;
+}
+
+
+/* ---------- IMAGES (for when we add pictures) ----------
+   max-width: 100% = the picture never goes outside its box.
+   height: auto    = keeps the picture's shape (no stretching). */
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #cccccc;
+  margin: 10px 0;
+}
+
+
+/* ---------- FIGURE: picture + caption ---------- */
+figure {
+  margin: 20px 0;                   /* space above and below */
+  text-align: center;               /* center the picture and caption */
+}
+
+figcaption {
+  font-size: 14px;
+  color: #555555;
+  font-style: italic;
+}
+
+
+/* ---------- TIP BOX: the yellow highlight ---------- */
+.tip {
+  background-color: #fff8dc;        /* light yellow */
+  border-left: 6px solid #f2b705;   /* yellow line on the left */
+  padding: 12px 15px;
+  margin-bottom: 0;
+}
+
+
+/* ---------- FOOTER: the bottom part ---------- */
+footer {
+  background-color: #12263a;
+  color: white;
+  text-align: center;               /* center the text */
+  padding: 20px;
+  border-top: 5px solid #f2b705;    /* yellow line above the footer */
+}
+
+
+/* ---------- KEYBOARD FOCUS ----------
+   :focus-visible = only when someone uses the Tab key.
+   Clicking with the mouse does NOT show the yellow box anymore.
+   (Keyboard users still need it to see where they are.) */
+a:focus-visible {
+  outline: 3px solid #f2b705;
+}
+
+
+/* ---------- RESPONSIVE (for phones) ----------
+   This part only works when the screen is 600px wide or smaller. */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;         /* stack: title on top, menu below */
+    align-items: flex-start;        /* keep both on the left */
+  }
+
+  h1 {
+    margin-bottom: 10px;
+  }
+
+  nav a {
+    display: block;                 /* each link gets its own line */
+    margin-bottom: 8px;
+  }
+
+  nav a.active {
+    display: inline-block;          /* keeps the yellow line short */
+  }
+
+  main {
+    padding: 10px;                  /* less space on small screens */
+  }
+
+  th, td {
+    padding: 6px;
+    font-size: 14px;                /* smaller text in tables */
+  }
+}
